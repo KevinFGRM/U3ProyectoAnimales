@@ -1,0 +1,36 @@
+﻿@model U3ProyectoAnimales.Models.ViewModels.EspeciesViewModel
+@{
+	Layout = "Layout";
+}
+<main>
+    <a href="~/Home/Index" class="btn btn-back">Volver al Inicio</a>
+    <h2 class="section-title">Especies de @Model.NombreClase</h2>
+
+    <section class="species-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Imagen</th>
+                    <th>Especie</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var especie in Model.Especies)
+                {
+                    <tr>
+                        <td>
+                            <img src="~/especies/@(especie.Id).jpg" alt="@especie.NombreEspecie">
+                        </td>
+                        <td>
+                            <strong>@especie.NombreEspecie</strong>
+                        </td>
+                        <td>
+                            <a href="~/Home/Detalles/@especie.NombreEspecie" class="species-link">Ver detalles →</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</main>

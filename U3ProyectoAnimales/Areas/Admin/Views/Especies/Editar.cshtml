@@ -1,0 +1,63 @@
+﻿@model U3ProyectoAnimales.Areas.Admin.Models.EditarEspecieAdminViewModel
+@{
+	Layout = "LayoutAdmin";
+}
+<article class="admin-card">
+    <h2 class="admin-title">Editar Especie</h2>
+
+    <section class="message message-success">
+        Editando: <strong>@Model.Especie</strong>
+    </section>
+
+    <form method="post" action="/Admin/Especies/Editar" class="admin-form" enctype="multipart/form-data">
+        <input hidden name="Id" value="@Model.Id"/>
+        <section class="form-group">
+            <label for="especie" class="form-label">Nombre de la Especie</label>
+            <input type="text" id="especie" class="form-input" name="Especie" value="@Model.Especie" required>
+        </section>
+
+        <section class="form-group">
+            <label for="clase" class="form-label">Clase</label>
+            <select id="clase" name="IdClase" class="form-select" required>
+                @foreach(var clase in Model.Clases)
+                {
+                    <option value="@clase.Id" @(clase.Id == Model.IdClase ? "selected": "")>@clase.Nombre</option>
+                }
+            </select>
+        </section>
+
+        <section class="form-group">
+            <label for="habitat" class="form-label">Hábitat</label>
+            <input type="text" id="habitat" class="form-input" name="Habitat" value="@Model.Habitat" required>
+        </section>
+
+        <section class="form-group">
+            <label for="peso" class="form-label">Peso (kg)</label>
+            <input type="number" id="peso" class="form-input" name="Peso" value="@Model.Peso" step="0.01" required>
+        </section>
+
+        <section class="form-group">
+            <label for="tamaño" class="form-label">Tamaño (cm)</label>
+            <input type="number" id="tamaño" class="form-input" name="Tamaño" value="@Model.Tamaño" required>
+        </section>
+
+        <section class="form-group">
+            <label for="imagen" class="form-label">Imagen Actual</label>
+            <div style="margin-bottom: 0.5rem;">
+                <img src="/especies/@(Model.Id).jpg" alt="Águila Real" style="width: 150px; height: 150px; object-fit: cover; border-radius: 8px;">
+            </div>
+            <input type="file" id="imagen" name="Imagen" class="form-file" accept="image/*">
+            <small style="color: var(--text-color); font-size: 0.9rem;">Dejar vacío para mantener la imagen actual</small>
+        </section>
+
+        <section class="form-group">
+            <label for="observaciones" class="form-label">Observaciones</label>
+            <textarea id="observaciones" name="Observaciones" class="form-textarea" required>@Model.Observaciones</textarea>
+        </section>
+
+        <section class="btn-group">
+            <button type="submit" class="btn btn-success">Guardar Cambios</button>
+            <a href="~/Admin/Especies/Index" class="btn btn-secondary">Cancelar</a>
+        </section>
+    </form>
+</article>

@@ -1,0 +1,26 @@
+﻿@model U3ProyectoAnimales.Areas.Admin.Models.EliminarEspecieAdminViewModel
+@{
+    Layout = "LayoutAdmin";
+}
+<article class="admin-card">
+    <h2 class="admin-title">Eliminar Especie</h2>
+
+
+    <section style="text-align: center; margin: 2rem 0;">
+        <h3 style="color: #d32f2f; margin-bottom: 1rem;">¿Estás seguro de eliminar esta especie?</h3>
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>@Model.NombreEspecie</strong></p>
+        <p style="color: var(--text-color); margin-bottom: 2rem;">Clase: @Model.NombreClase</p>
+
+    </section>
+    <form action="/Admin/Especies/Eliminar" method="post">
+        <input type="hidden" value="@Model.Id" name="Id"/>
+        <section class="btn-group">
+            <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+            <a href="~/Admin/Especies/Index" class="btn btn-secondary">Cancelar</a>
+        </section>
+    </form>
+@*     <section class="btn-group">
+        <button class="btn btn-danger">Confirmar Eliminación</button>
+        <a href="index.html" class="btn btn-secondary">Cancelar</a>
+    </section> *@
+</article>
